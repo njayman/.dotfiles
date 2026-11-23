@@ -1,7 +1,7 @@
 @import "./colors.css";
 
 * {
-  color: @white;
+  color: @fg;
   font-family: "JetBrains Mono", sans-serif;
   font-size: 10pt;
   border: 0;
@@ -23,17 +23,17 @@ window#waybar {
 }
 
 #workspaces button.default {
-  color: #7287fd;
+  color: @blue;
 }
 
 #workspaces button.focused {
   border-radius: 0px;
-  border-bottom: 1px solid #a6d189;
+  border-bottom: 1px solid @red;
 }
 
 #workspaces button.urgent {
   border-radius: 0px;
-  border-bottom: 1px solid #e64553;
+  border-bottom: 1px solid @red_light;
 }
 
 #workspaces button.empty {
@@ -41,7 +41,7 @@ window#waybar {
 }
 
 #workspaces button:not(.empty) {
-  color: #babbf1;
+  color: @fg;
 }
 
 /* Modules */
@@ -58,7 +58,7 @@ window#waybar {
   padding: 4px 12px;
   margin: 4px;
   border-radius: 8px;
-  background: @grey-850;
+  background: @bg_alt;
 }
 
 /* Microphone uses same base as pulseaudio */
@@ -84,40 +84,40 @@ window#waybar {
 
 /* DND active — amber tint */
 #custom-dnd.do-not-disturb {
-  color: @red-light;
+  color: @red;
 }
 
 /* Gamemode active — green tint */
 #custom-gamemode.active {
-  color: #a6e3a1;
-  background: rgba(166, 227, 161, 0.15);
+  color: @green;
+  background: alpha(@green, 0.15);
 }
 
 /* Muted mic — red tint */
 #pulseaudio.microphone.source-muted {
-  background: @red-light;
-  color: @white;
+  background: @red;
+  color: @fg;
 }
 
 /* Muted speaker */
 #pulseaudio.muted {
-  background: @red-light;
-  color: @white;
+  background: @red;
+  color: @fg;
 }
 
 /* Gamma warm — amber tint */
 #custom-gamma {
-  color: #bfbfbf;
+  color: @dim;
 }
 
 /* Weather */
 #custom-weather {
-  color: #bfbfbf;
+  color: @dim;
 }
 
 /* Tray spacing */
 #tray {
   padding: 10px 10px;
   border-radius: 8px;
-  background: rgba(44, 44, 44, 0.6);
+  background: @bg_alt;
 }
