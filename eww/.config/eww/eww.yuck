@@ -45,11 +45,7 @@
 
 (defpoll gamma-on
   :interval "5s"
-  `~/.config/eww/scripts/gamma.sh`)
-
-(defpoll gamma-val
-  :interval "5s"
-  `~/.config/eww/scripts/gamma-val.sh`)
+  `pgrep -x gammastep >/dev/null 2>&1 && echo 1 || echo 0`)
 
 (defpoll dnd-on
   :interval "2s"
@@ -102,16 +98,25 @@
       :onclick "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
       (label :text mic-text))))
 
+(defwidget brightness-w []
+  (box :class "module"
+       :visible {brightness-pct != ""}
+    (label :text "󰃟 ${brightness-pct}%")))
+
 (defwidget network-w []
   (box :class "module"
     (label :text net-text)))
 
+(defwidget battery-w []
+  (box :class "module"
+       :visible {bat-text != ""}
+    (label :text bat-text)))
+
 (defwidget gamma-w []
-  (eventbox :onscroll "[ '{}' = 'up' ] && ~/.config/sway/nightlight.sh cooler || ~/.config/sway/nightlight.sh warmer"
-    (button
-      :class "module ${gamma-on == 1 ? "warm" : ""}"
-      :onclick "~/.config/sway/nightlight.sh toggle"
-      (label :text {gamma-on == 1 ? "󱩌 ${gamma-val}" : "󰌵 off"}))))
+  (button
+    :class "module ${gamma-on == 1 ? "warm" : ""}"
+    :onclick "pgrep -x gammastep >/dev/null 2>&1 && pkill gammastep || gammastep -O 3500"
+    (label :text {gamma-on == 1 ? "󱩌 warm" : "󰌵 cool"})))
 
 (defwidget dnd-w []
   (button
@@ -159,12 +164,14 @@
        :halign "end"
        :spacing 4
     (keybinds-w)
-    (gamemode-w)
+;;;;    (gamemode-w);;;;
     (dnd-w)
-    (gamma-w)
+;;;;(gamma-w);;;;
+    ;;;;(brightness-w);;;;
     (mic-w)
     (volume-w)
-    (network-w)
+    ;;;;(network-w);;;;
+    (battery-w)
     (systray-w)))
 
 (defwidget main-bar []
