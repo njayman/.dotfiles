@@ -86,8 +86,8 @@ alias yarnpkg="corepack yarnpkg"
 # Editor
 export EDITOR=nvim
 
-# gnome-keyring ssh-agent (sddm doesn't propagate this to the session like gdm does)
-[ -S "$XDG_RUNTIME_DIR/keyring/ssh" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/keyring/ssh"
+# gcr-ssh-agent (keys unlocked via the GNOME login keyring, unlocked by GDM at login)
+[ -S "$XDG_RUNTIME_DIR/gcr/ssh" ] && export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
 
 # Machine-specific (not in dotfiles)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
@@ -98,3 +98,7 @@ export EDITOR=nvim
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 export PATH="$HOME/bin:$PATH"
+
+# RustDesk on demand (service is disabled at boot)
+alias rdon='sudo systemctl start rustdesk && (rustdesk >/dev/null 2>&1 &!)'
+alias rdoff='pkill -u "$USER" -f /usr/share/rustdesk/rustdesk; sudo systemctl stop rustdesk'
