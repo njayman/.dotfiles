@@ -1,12 +1,7 @@
 exec_always dbus-update-activation-environment --systemd \
   WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP \
-  QT_QPA_PLATFORMTHEME XCURSOR_THEME XCURSOR_SIZE
-exec_always gsettings set org.gnome.desktop.interface gtk-theme 'Colloid-Dark'
-exec_always gsettings set org.gnome.desktop.interface icon-theme 'Colloid-Dark'
-exec_always gsettings set org.gnome.desktop.interface font-name 'Fira Sans 11'
-exec_always gsettings set org.gnome.desktop.interface cursor-theme 'oreo_black_cursors'
-exec_always gsettings set org.gnome.desktop.interface cursor-size 24
-exec_always gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+  QT_STYLE_OVERRIDE XCURSOR_THEME XCURSOR_SIZE
+exec_always ~/.config/theme/apply.sh
 exec_always /usr/bin/gnome-keyring-daemon --start --components=secrets,ssh
 exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 exec --no-startup-id blueman-applet

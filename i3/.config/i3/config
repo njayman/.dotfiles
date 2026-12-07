@@ -13,6 +13,7 @@ font pango:Fira Sans 10
 
 ### Autostart (XFCE pieces are started by xfce-bits.sh when not in "Xfce Session")
 exec --no-startup-id ~/.config/i3/xfce-bits.sh
+exec_always --no-startup-id ~/.config/theme/apply.sh
 exec --no-startup-id ~/.config/i3/wallpaper.sh
 exec_always --no-startup-id ~/.config/i3/wallpaper.sh
 exec --no-startup-id flameshot
