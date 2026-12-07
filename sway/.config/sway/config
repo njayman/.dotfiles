@@ -51,6 +51,10 @@ input "13357:58375:Lucky65V2_Lucky65V2_Keyboard" {
     repeat_rate 25
 }
 
+input type:touchpad {
+    tap enabled
+}
+
 ### Output configuration
 exec_always swaybg -i "$(find ~/Pictures/Wallpapers -type f | shuf -n 1)" -m fill
 
