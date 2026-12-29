@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On-demand local models. One at a time: llm bonsai | qwen-compact | gemma | radiance | off | status
+# On-demand local models. One at a time: llm bonsai | gemma | qwen (=radiance) | off | status
 set -u
 dir="$HOME/.cache/llm"
 mkdir -p "$dir"
@@ -22,18 +22,12 @@ case "$want" in
     stop_all
     (cd "$HOME/Development/own/bonsai" && CTX=98304 PORT=8080 nohup ./bonsai.sh rea > "$dir/bonsai.log" 2>&1 &)
     url=http://127.0.0.1:8080/v1/models ;;
-  qwen-compact)
-    stop_all
-    nohup strata launch --model-path "$HOME/Documents/Strata/Models/qwen4-35b-a3b/Qwen4-35B-A3B-Compact.strata" \
-      --model compact --family qwen4-35b-a3b --context 128k --vision on --tune skip --access local \
-      --port 8090 --no-tui > "$dir/qwen-compact.log" 2>&1 &
-    url=http://127.0.0.1:8090/v1/models ;;
   gemma)
     stop_all
     curl -s -m 300 http://127.0.0.1:11434/api/generate \
       -d '{"model":"gemma4-lb-ctx32k","prompt":"","keep_alive":"30m"}' >/dev/null
     echo "gemma4-lb-ctx32k loaded in Ollama"; exit 0 ;;
-  radiance)
+  qwen|radiance)
     stop_all
     docker start radiance-qwen >/dev/null
     url=http://127.0.0.1:8091/v1/models ;;
@@ -47,7 +41,7 @@ case "$want" in
     done
     ollama ps 2>/dev/null; exit 0 ;;
   *)
-    echo "usage: llm bonsai | qwen-compact | gemma | radiance | off | status"; exit 1 ;;
+    echo "usage: llm bonsai | gemma | qwen | off | status"; exit 1 ;;
 esac
 
 for i in {1..90}; do
