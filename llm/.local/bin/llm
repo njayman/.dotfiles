@@ -35,11 +35,13 @@ case "$want" in
     stop_all
     echo "local models stopped"; exit 0 ;;
   status)
-    for p in 8080 8090 8081 8091; do
+    for p in 8080 8091; do
+      case $p in 8080) m=bonsai ;; 8091) m=qwen/radiance ;; esac
       code=$(probe "http://127.0.0.1:$p/v1/models")
-      if [ "$code" = 000 ]; then echo "port $p: down"; else echo "port $p: up (HTTP $code)"; fi
+      if [ "$code" = 000 ]; then echo "$m (:$p): down"; else echo "$m (:$p): up (HTTP $code)"; fi
     done
-    ollama ps 2>/dev/null; exit 0 ;;
+    out=$(ollama ps 2>/dev/null | tail -n +2); [ -n "$out" ] && ollama ps
+    exit 0 ;;
   *)
     echo "usage: llm bonsai | gemma | qwen | off | status"; exit 1 ;;
 esac
